@@ -3,6 +3,13 @@
   'use strict';
   const W = window;
 
+  /* Video course entry points (header, home promo, lesson buttons) show only once a video is actually
+     available (YouTube id in videos/youtube.json or a rendered local MP4). ?view=videos still works directly. */
+  const videoReady = v => !!(v && (v.youtube || v.local));
+  W.videoReady = videoReady;
+  W.VIDEOS_ON = !!(W.VIDEO_COURSE && W.VIDEO_COURSE.courses.some(c => c.videos.some(videoReady)));
+  if (!W.VIDEOS_ON) document.querySelectorAll('[data-nav="videos"]').forEach(a => { a.hidden = true; });
+
   /* ---------- text / math rendering ---------- */
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   function mx(x) {

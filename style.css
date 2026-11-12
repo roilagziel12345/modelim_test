@@ -363,3 +363,5 @@ details.srcs li.flash{background:var(--mark)}
   details.wex{break-inside:avoid}
   details.wex>div{display:block}
 }
+
+[hidden] { display: none !important; }

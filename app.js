@@ -43,7 +43,7 @@
           <div class="pm">${pr.total ? `${pr.passed}/${pr.total} שלבים` : 'בקרוב'}</div>
           <div class="prog"><i style="width:${pr.total ? pr.passed / pr.total * 100 : 0}%"></i></div></a>`;
       }).join('')}
-      <a class="promo video" href="?view=videos"><div class="pi">🎬</div><div class="pt">קורס וידאו</div><div class="ps">סרטון קצר לכל שלב בקורסים המודרכים: לוח, כתוביות, וקריין, ובסוף שאלת מבחן שנפתרת על המסך.</div><div class="pm">לכל הסרטונים ←</div></a>
+      ${window.VIDEOS_ON ? `<a class="promo video" href="?view=videos"><div class="pi">🎬</div><div class="pt">קורס וידאו</div><div class="ps">סרטון קצר לכל שלב בקורסים המודרכים: לוח, כתוביות, וקריין, ובסוף שאלת מבחן שנפתרת על המסך.</div><div class="pm">לכל הסרטונים ←</div></a>` : ''}
       <a class="promo ask" href="?view=ask"><div class="pi">🤖</div><div class="pt">לא הבנתי משהו</div><div class="ps">שאלו את המודל כל שאלה. הוא מקבל את הקטעים הרלוונטיים מהשיעורים, מהשאלות ומהפתרונות הרשמיים, ועונה על סמך החומר.</div><div class="pm">לשאול שאלה ←</div></a>
     </div>
 

@@ -13,7 +13,7 @@
   const isUnlocked = (c, i) => i === 0 || !!(prog()[c.levels[i - 1].id] || {}).passed;
   function courseProgress(c) { const p = prog(); return { passed: c.levels.filter(l => (p[l.id] || {}).passed).length, total: c.levels.length }; }
   function progressSummary() { let passed = 0, total = 0; COURSES.forEach(c => { const r = courseProgress(c); passed += r.passed; total += r.total; }); return total ? { passed, total } : null; }
-  const videoFor = id => { const vc = window.VIDEO_COURSE; if (!vc) return null; for (const c of vc.courses) { const v = c.videos.find(v => v.id === id); if (v) return v; } return null; };
+  const videoFor = id => { const vc = window.VIDEO_COURSE; if (!vc) return null; for (const c of vc.courses) { const v = c.videos.find(v => v.id === id); if (v) return window.videoReady(v) ? v : null; } return null; };
 
   /* bank question or a level's own question → common shape for questionCard */
   function resolve(lv, q, j) {
@@ -40,7 +40,7 @@
     const pr = prog(), r = courseProgress(c);
     el.innerHTML = `<div class="eyebrow"><a href="?view=help">🧭 צריך עזרה?</a></div><h1>${c.icon} ${esc(c.title)}</h1>
       <p class="lead">${fm(c.blurb)}</p>
-      <div class="row" style="margin:10px 0 4px"><span class="counter">${r.passed}/${r.total} שלבים הושלמו</span><a class="btn ghost" href="?view=videos#${c.id}">🎬 הסרטונים של הקורס</a><a class="btn ghost" href="?study=${c.topic}">📖 הפרק המלא</a></div>
+      <div class="row" style="margin:10px 0 4px"><span class="counter">${r.passed}/${r.total} שלבים הושלמו</span>${window.VIDEOS_ON ? `<a class="btn ghost" href="?view=videos#${c.id}">🎬 הסרטונים של הקורס</a>` : ''}<a class="btn ghost" href="?study=${c.topic}">📖 הפרק המלא</a></div>
       ${c.levels.length ? '' : '<div class="box"><p>הקורס בהכנה.</p></div>'}
       <ol class="map">${c.levels.map((lv, i) => {
         const s = pr[lv.id] || {}, open = isUnlocked(c, i);
