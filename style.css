@@ -365,3 +365,37 @@ details.srcs li.flash{background:var(--mark)}
 }
 
 [hidden] { display: none !important; }
+
+/* ---------- 📋 question types (types-ui.js) ---------- */
+.typesban{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin:22px 0 4px}
+.typesban:hover{transform:translateY(-1px)}
+.typesban .pi{font-size:30px;line-height:1}
+.typesban>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.typesban>span:nth-child(2)>span{font-size:14px;color:var(--muted)}
+.typesban .pm{font-weight:700;color:var(--accent);white-space:nowrap}
+.famrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tcard2{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.tcard2.known{border-color:var(--ok)}
+.tcard2>summary{display:flex;gap:12px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}
+.tcard2>summary::-webkit-details-marker{display:none}
+.tcard2 .trank{flex:0 0 30px;height:30px;border-radius:50%;background:var(--u);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--f-mono);font-size:14px}
+.tcard2.known .trank{background:var(--ok-soft);color:var(--ok)}
+.tcard2 .tmain{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.tcard2 .tname{font-weight:700;font-size:17px}
+.tcard2 .tmeta{font-size:13px;color:var(--muted)}
+.tcard2 .tprog{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.tcard2 .tprog .prog{flex:0 1 140px;min-width:60px;margin-top:0}
+.tcard2 .tknown{color:var(--ok);font-weight:700;font-size:20px}
+.tcard2 .tbody{padding:0 16px 14px;border-top:1px solid var(--line)}
+.tcard2 h4,.expl h4{margin:12px 0 2px;font-size:15px}
+.tcard2 ol,.tcard2 ul,.expl ol,.expl ul,.cheat ol{margin:4px 0;padding-inline-start:22px}
+.tcard2 .row{margin-top:12px}
+.drillopts{margin:8px 0 0;padding-inline-start:20px;color:var(--muted);font-size:15px}
+.expl.ok{background:var(--ok-soft)} .expl.bad{background:var(--bad-soft)}
+.cheat{break-inside:avoid;border-bottom:1px solid var(--line);padding:4px 0 10px}
+.cheat h3{margin-top:12px}
+.cheat h3 small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:500}
+.cheat .cues{margin:4px 0;font-size:14px;color:var(--muted)}
+.cheat .trap{margin:4px 0;font-size:14px}
+@media (max-width:560px){.typesban{flex-wrap:wrap}.typesban .pm{width:100%}}
+@media print{.cheat{font-size:12px;line-height:1.45}.cheat h3{font-size:14px}h2{font-size:18px;margin-top:14px}}

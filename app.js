@@ -47,6 +47,9 @@
       <a class="promo ask" href="?view=ask"><div class="pi">🤖</div><div class="pt">לא הבנתי משהו</div><div class="ps">שאלו את המודל כל שאלה. הוא מקבל את הקטעים הרלוונטיים מהשיעורים, מהשאלות ומהפתרונות הרשמיים, ועונה על סמך החומר.</div><div class="pm">לשאול שאלה ←</div></a>
     </div>
 
+    ${window.QTYPES ? `<a class="typesban" href="?view=types"><span class="pi">📋</span><span><b>לא יודעים מאיפה להתחיל? ${window.QTYPES.length} סוגי שאלות, לא ${examQs.length} שאלות.</b>
+      <span>כל שאלות המבחן מחולקות לסוגים לפי דרך הפתרון: איך מזהים כל סוג, מתכון קצר, סדר לימוד, תרגול של סוג אחד ותרגול זיהוי.</span></span><span class="pm">לסוגי השאלות ←</span></a>` : ''}
+
     <h2 class="h2plain">בחרו מצב תרגול</h2>
     <div class="modes">
       <a class="mode" href="?view=practice"><div class="mi">🎯</div><div><div class="mt">תרגול חופשי</div><div class="ms">שאלה אחרי שאלה מכל הבנק, משוב מיידי והסבר. בלי הגבלת זמן. סינון לשאלות עם תשובה רשמית או לשאלות שטעיתם בהן.</div></div></a>
@@ -85,7 +88,10 @@
   function viewPractice(el, p) {
     const topics = (p.topic || '').split(',').filter(t => t && BANK.topics.some(x => x[0] === t));
     const f = { src: p.src || 'all', kind: p.kind || 'all', only: p.only || '' };
+    const qtype = p.qtype && (window.QTYPES || []).find(t => t.id === p.qtype);
+    const inType = qtype ? new Set(qtype.ids) : null;
     let qs = uniq(BANK.questions).filter(q =>
+      (!inType || inType.has(q.id)) &&
       (!topics.length || topics.includes(q.topic)) &&
       (f.src === 'all' || (f.src === 'exam' ? q.src !== 'site' : q.src === 'site')) &&
       (f.kind === 'all' || q.kind === f.kind) &&
@@ -97,10 +103,11 @@
     const P = Object.assign({}, p);
     const link = (k, v) => { const n = Object.assign({}, P, { [k]: v }); if (n.view === undefined && !n.topic) n.view = 'practice'; return Router.href(n); };
     const chip = (k, v, label) => `<a class="chip ${f[k] === v ? 'on' : ''}" href="${link(k, v)}" data-replace="1">${label}</a>`;
-    const title = topics.length ? 'תרגול לפי נושא' : 'תרגול חופשי';
+    const title = qtype ? fm(qtype.name) : topics.length ? 'תרגול לפי נושא' : 'תרגול חופשי';
     el.innerHTML = `
-      <div class="eyebrow">${topics.length ? '🗂️ ' + topics.map(topicLabel).map(esc).join(' · ') : '🎯 כל הבנק'}</div>
+      <div class="eyebrow">${qtype ? `<a href="?view=types#t-${qtype.id}">📋 סוגי שאלות</a> · תרגול של סוג אחד` : topics.length ? '🗂️ ' + topics.map(topicLabel).map(esc).join(' · ') : '🎯 כל הבנק'}</div>
       <h1>${title}</h1>
+      ${qtype ? `<details class="wex" style="margin-top:12px"><summary><span class="wl">המתכון</span><span class="wq">תזכורת: איך מזהים ואיך פותרים</span></summary><div><ul>${qtype.cues.map(c => `<li>${fm(c)}</li>`).join('')}</ul><ol>${qtype.recipe.map(c => `<li>${fm(c)}</li>`).join('')}</ol></div></details>` : ''}
       <p class="lead">שאלה אחת בכל פעם, בסדר אקראי, עם משוב מיידי. מקשים: <kbd>1</kbd>–<kbd>4</kbd> לבחירה, <kbd>Enter</kbd> לשאלה הבאה, <kbd>←</kbd>/<kbd>→</kbd> קדימה/אחורה.</p>
       <div class="filters">
         ${topics.length ? `<div class="chips"><span class="flabel">נושאים:</span>${topics.map(t => `<span class="chip on">${esc(topicLabel(t))}</span>`).join('')}<a class="chip" href="?view=subjects">שינוי נושאים</a></div>` : ''}
@@ -303,6 +310,9 @@
   route(p => p.view === 'videos', el => window.VideoUI.viewIndex(el), { nav: 'videos', title: 'קורס וידאו' });
   route(p => p.exam, (el, p) => window.ExamUI.viewRun(el, p), { nav: '', title: 'מבחן מלא' });
   route(p => p.view === 'exam', el => window.ExamUI.viewSetup(el), { nav: '', title: 'מבחן מלא' });
+  route(p => p.view === 'types', el => window.TypesUI.viewIndex(el), { nav: 'types', title: 'סוגי שאלות' });
+  route(p => p.view === 'typedrill', el => window.TypesUI.viewDrill(el), { nav: 'types', title: 'תרגול זיהוי' });
+  route(p => p.view === 'cheatsheet', el => window.TypesUI.viewCheatsheet(el), { nav: 'types', title: 'כל המתכונים' });
   route(p => p.view === 'subjects', viewSubjects, { title: 'תרגול לפי נושא' });
   route(p => p.view === 'practice' || p.topic, viewPractice, { title: 'תרגול' });
   route(p => p.study, viewStudyChapter, { nav: 'study', title: p => (TOPICS.find(t => t.id === p.study) || {}).name || 'מצב לימוד' });

@@ -133,6 +133,32 @@ const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
       await shot('08-video');
     }
   });
+  await step('question types: map, practice one type, recognition drill, cheat sheet', async () => {
+    await go('');
+    assert(await count('.typesban') === 1, 'home banner');
+    await go('?view=types');
+    const n = await count('.tcard2');
+    assert(n >= 15, 'type cards: ' + n);
+    await page.click('.tcard2 summary'); await wait(50);
+    assert(await count('.tcard2[open] .tbody ol li') >= 2, 'recipe visible');
+    await shot('09-types');
+    await page.click('.tcard2[open] .tk'); await wait(50);
+    assert(await count('.tcard2.known') === 1, 'mark as known');
+    await page.click('.tcard2[open] .tk'); await wait(50);
+    await go('?view=practice&qtype=states');
+    assert(await count('#slot .q') === 1, 'type practice renders');
+    assert(await count('details.wex') === 1, 'recipe reminder');
+    await go('?view=typedrill');
+    assert(await count('#slot .opts .opt') === 4, '4 type choices');
+    await page.keyboard.press('1');
+    assert(await count('#slot .opt.ok') === 1, 'right type marked');
+    assert(await count('#fb .expl') === 1, 'cues + recipe shown');
+    await shot('10-typedrill');
+    await page.keyboard.press('Enter');
+    assert(await count('#slot .opt.ok') === 0, 'next drill question');
+    await go('?view=cheatsheet');
+    assert(await count('.cheat') >= 15, 'cheat sheet');
+  });
   await step('study mode: index, chapter with interactive tool, tricks', async () => {
     await go('?view=study');
     assert(await count('.tcard') >= 9, 'chapters');
