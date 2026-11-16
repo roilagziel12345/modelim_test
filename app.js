@@ -55,7 +55,7 @@
       <a class="mode" href="?view=practice"><div class="mi">🎯</div><div><div class="mt">תרגול חופשי</div><div class="ms">שאלה אחרי שאלה מכל הבנק, משוב מיידי והסבר. בלי הגבלת זמן. סינון לשאלות עם תשובה רשמית או לשאלות שטעיתם בהן.</div></div></a>
       <a class="mode" href="?view=exam"><div class="mi">⏱️</div><div><div class="mt">מבחן מלא</div><div class="ms">מבחן עבר שלם בסדר המקורי, או מבחן אקראי מהבנק. בזמן, בלי משוב עד ההגשה, ואז ציון, פירוט, מחוון ובדיקה עם AI.</div></div></a>
       <a class="mode" href="?view=subjects"><div class="mi">🗂️</div><div><div class="mt">תרגול לפי נושא</div><div class="ms">בוחרים נושא אחד או כמה ומתרגלים רק אותם. שאלות שחוזרות בכמה מבחנים מופיעות פעם אחת.</div></div></a>
-      <a class="mode" href="?view=study"><div class="mi">📖</div><div><div class="mt">מצב לימוד</div><div class="ms">8 פרקים עם הסבר מאפס, דוגמאות פתורות וכלים אינטראקטיביים, ו"שליפות" לבוקר המבחן.</div></div></a>
+      <a class="mode" href="?view=learn"><div class="mi">🗺️</div><div><div class="mt">מסלול לימוד</div><div class="ms">טאב לכל נושא, צעד אחרי צעד: מה זה, מושגים, הסבר עם דוגמאות פתורות, מה שואלים במבחן, שאלות מבחן לפי סוג, ומבחן על הנושא.</div></div></a>
     </div>
 
     <h2>מה שואלים, לפי תדירות</h2>
@@ -310,7 +310,9 @@
   route(p => p.view === 'videos', el => window.VideoUI.viewIndex(el), { nav: 'videos', title: 'קורס וידאו' });
   route(p => p.exam, (el, p) => window.ExamUI.viewRun(el, p), { nav: '', title: 'מבחן מלא' });
   route(p => p.view === 'exam', el => window.ExamUI.viewSetup(el), { nav: '', title: 'מבחן מלא' });
-  route(p => p.view === 'types', el => window.TypesUI.viewIndex(el), { nav: 'types', title: 'סוגי שאלות' });
+  route(p => p.learn, (el, p) => window.LearnUI.viewTopic(el, p), { nav: 'study', title: p => ((window.TOPICS || []).find(t => t.id === p.learn) || {}).name || 'מסלול לימוד' });
+  route(p => p.view === 'learn', el => window.LearnUI.viewResume(el), { nav: 'study', title: 'מסלול לימוד' });
+  route(p => p.view === 'types',el => window.TypesUI.viewIndex(el), { nav: 'types', title: 'סוגי שאלות' });
   route(p => p.view === 'typedrill', el => window.TypesUI.viewDrill(el), { nav: 'types', title: 'תרגול זיהוי' });
   route(p => p.view === 'cheatsheet', el => window.TypesUI.viewCheatsheet(el), { nav: 'types', title: 'כל המתכונים' });
   route(p => p.view === 'subjects', viewSubjects, { title: 'תרגול לפי נושא' });

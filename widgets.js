@@ -242,5 +242,10 @@ TOOLS.pda = el => {
   };
   m.onchange=()=>{w.value={anbn:'aaabbb',eq:'abbaab',wcw:'abcba'}[m.value];run();}; w.oninput=run; run();
 };
+/* every tool's description line (.td) may contain «math»: render it after the tool builds itself */
+for (const k of Object.keys(TOOLS)) {
+  const build = TOOLS[k];
+  TOOLS[k] = function (box) { const r = build.apply(this, arguments); if (box && box.querySelectorAll) box.querySelectorAll('.td').forEach(d => { d.innerHTML = fm(d.innerHTML); }); return r; };
+}
 window.TOOLS = TOOLS;
 })();

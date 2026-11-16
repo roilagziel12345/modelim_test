@@ -231,5 +231,14 @@
     });
   }
 
-  window.ExamUI = { viewSetup, viewRun };
+  /* short timed test on one topic (learning path, last step): exam questions only, no repeats */
+  function startTopicTest(topic, nMc, nOpen, minutes) {
+    const pool = BANK.questions.filter(q => q.src !== 'site' && !q.dupOf && q.topic === topic);
+    const mc = window.shuffle(pool.filter(q => q.kind === 'mc')).slice(0, nMc);
+    const open = window.shuffle(pool.filter(q => q.kind === 'open')).slice(0, nOpen);
+    const label = (BANK.topics.find(t => t[0] === topic) || [, topic])[1];
+    startRun({ key: 'random', examId: null, title: `מבחן בנושא: ${label} (${mc.length + open.length} שאלות)`, qids: mc.concat(open).map(q => q.id), minutes });
+  }
+
+  window.ExamUI = { viewSetup, viewRun, startTopicTest };
 })();

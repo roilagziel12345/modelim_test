@@ -133,6 +133,34 @@ const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
       await shot('08-video');
     }
   });
+  await step('learning path: topic tabs, steps, concepts quiz, exam groups, topic test', async () => {
+    await go('?view=learn');
+    assert(page.url().includes('learn='), 'resume redirects to a topic: ' + page.url());
+    assert(await count('.ltabs a') === 8, 'topic tabs');
+    assert(await count('.lsteps li') >= 8, 'steps');
+    await shot('12-learn-intro');
+    await page.click('.lnav a.btn.big'); await wait(80);
+    assert(page.url().includes('step=1'), 'next step url');
+    assert(await count('.ccard2') >= 6, 'concept cards');
+    await page.click('[data-m="quiz"]');
+    await page.click('.ccard2');
+    assert(await count('.ccard2.revealed') === 1, 'reveal in quiz mode');
+    await shot('13-learn-concepts');
+    await go('?learn=nerode&step=2');
+    assert(await count('#lstep h2') >= 1, 'explanation step');
+    const nSteps = await count('.lsteps li');
+    await go('?learn=nerode&step=' + (nSteps - 2));
+    assert(await count('details.lgroup') >= 2, 'exam questions grouped by type');
+    assert(await count('details.lgroup[open] .q') >= 1, 'first group filled');
+    await go('?learn=nerode&step=' + (nSteps - 1));
+    await page.click('#ttest'); await wait(150);
+    assert(page.url().includes('exam=random'), 'topic test started: ' + page.url());
+    await page.click('#quit'); await wait(100);
+    await go('?learn=nerode&step=' + (nSteps - 1));
+    await page.click('#finish'); await wait(100);
+    assert(page.url().includes('learn=pump'), 'finish moves to next topic: ' + page.url());
+    assert(await count('.ltabs a.done') === 1, 'finished tab marked');
+  });
   await step('question types: map, practice one type, recognition drill, cheat sheet', async () => {
     await go('');
     assert(await count('.typesban') === 1, 'home banner');
@@ -188,13 +216,20 @@ const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
   });
   await step('deep links + back/forward', async () => {
     await go('');
-    await page.click('a.mode[href="?view=study"]'); await wait(80);
+    await page.click('a.mode[href="?view=learn"]'); await wait(80);
+    assert(page.url().includes('learn='), 'learning path');
+    await go('?learn=fa&step=2');
+    await page.click('.lnav a.btn.big'); await wait(80);
+    assert(page.url().includes('step=3'), 'next step');
+    await page.goBack(); await wait(80);
+    assert(page.url().includes('learn=fa&step=2'), 'back to previous step: ' + page.url());
+    await page.goForward(); await wait(80);
+    assert((await text('h1')).length > 0 && page.url().includes('step=3'), 'forward');
+    await go('?view=study');
     await page.click('a.tcard'); await wait(80);
     assert(page.url().includes('study=lang'), 'chapter');
     await page.goBack(); await wait(80);
     assert(page.url().includes('view=study'), 'back to study index');
-    await page.goForward(); await wait(80);
-    assert((await text('h1')).length > 0 && page.url().includes('study=lang'), 'forward');
   });
   await step('theme toggle persists', async () => {
     await go('');
